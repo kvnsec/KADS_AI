@@ -13,6 +13,22 @@ I'm an 11th-grade student, and KADS AI is my project for monitoring a hydroponic
 
 The "advisor" follows rules written in Python. It isn't a trained AI model.
 
+## Photos
+
+![Hydroponics setup inside the grow tent](images/grow-setup.png)
+*My hydroponics setup. The wiring may differ from the current version of the code.*
+
+![ESP32 on a breadboard with the LCD showing system uptime](images/esp32-lcd.png)
+*ESP32 and LCD during an earlier stage of the build.*
+
+## Dashboard
+
+These screenshots use simulated test data, not live sensor readings.
+
+![Sensor readings and history on the dashboard](images/dashboard-readings.png)
+
+![Rules-based advisor on the dashboard](images/dashboard-advisor.png)
+
 ## How the system is connected
 
 ```text
