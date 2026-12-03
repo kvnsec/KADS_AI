@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081511">
+  <meta name="description" content="KADS AI local hydroponics monitoring and analysis dashboard">
+  <title>KADS AI | Hydroponics Intelligence</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=3" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview" aria-label="KADS AI home">
+      <span class="brand-mark">K</span>
+      <span class="brand-copy"><strong>KADS<span> AI</span></strong><small>SMART AGRICULTURE</small></span>
+    </a>
+
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+      <a class="nav-link" href="#monitoring"><span class="nav-icon">◉</span>Live monitoring</a>
+      <a class="nav-link" href="#analytics"><span class="nav-icon">▥</span>Analytics & history</a>
+      <a class="nav-link" href="#advisor"><span class="nav-icon">✳</span>AI advisor</a>
+      <a class="nav-link" href="#alerts"><span class="nav-icon">◇</span>Alerts & events</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span class="server-pulse" id="sidebar-pulse"></span>
+      <div><strong>Local instance</strong><small>Raspberry Pi 4</small></div>
+      <span class="sidebar-status" id="sidebar-status">Checking</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar" id="overview">
+      <div class="topbar-heading">
+        <div class="eyebrow">KADS AI <span class="eyebrow-divider">/</span> CONTROL CENTRE</div>
+        <h1>System overview</h1>
+        <p>Periodic insight into your hydroponics reservoir.</p>
+      </div>
+      <div class="topbar-meta">
+        <div class="connection-chip" id="server-chip"><span class="status-dot"></span><span id="server-status">CONNECTING</span></div>
+        <div class="clock-block"><span class="meta-label">LOCAL TIME</span><strong id="clock">--:--:--</strong></div>
+      </div>
+    </header>
+
+    <section class="welcome-panel">
+      <div class="welcome-copy">
+        <div class="eyebrow accent-text">MONITOR <span>·</span> UNDERSTAND <span>·</span> IMPROVE</div>
+        <h2>Your growing system,<br><em>made easier to understand.</em></h2>
+        <p>KADS AI brings your sensor readings, history and practical observations into one place.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-leaf leaf-one">◢</div><div class="art-leaf leaf-two">◢</div><div class="art-core">K<span>.</span></div>
+      </div>
+      <div class="welcome-bottom"><span><i class="tiny-dot"></i> LOCAL PROCESSING</span><span id="last-updated">Waiting for first server update</span></div>
+    </section>
+
+    <section class="section" aria-labelledby="health-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 <span>/</span> INFRASTRUCTURE</div><h2 id="health-title">System health</h2></div>
+        <span class="section-note">Backend and controller status</span>
+      </div>
+      <div class="health-grid">
+        <article class="health-card"><div class="card-top"><span class="card-kicker">RASPBERRY PI</span><span class="card-symbol">⌘</span></div><strong class="health-value" id="pi-uptime">--</strong><span class="health-label">Host uptime</span><span class="card-foot good">HOST STATUS <b>ACTIVE</b></span></article>
+        <article class="health-card"><div class="card-top"><span class="card-kicker">APPLICATION</span><span class="card-symbol">◫</span></div><strong class="health-value" id="app-uptime">--</strong><span class="health-label">KADS AI runtime</span><span class="card-foot good">WEB SERVER <b>RUNNING</b></span></article>
+        <article class="health-card"><div class="card-top"><span class="card-kicker">ESP32 CONTROLLER</span><span class="card-symbol">⌁</span></div><strong class="health-value" id="esp-status">CHECKING</strong><span class="health-label" id="esp-label">Checking incoming sensor feed</span><span class="card-foot" id="esp-foot">CONTROLLER <b>UNKNOWN</b></span></article>
+        <article class="health-card"><div class="card-top"><span class="card-kicker">DATABASE</span><span class="card-symbol">▤</span></div><strong class="health-value" id="database-status">CHECKING</strong><span class="health-label" id="database-label">SQLite sensor history</span><span class="card-foot good" id="database-foot">STORAGE <b>LOCAL</b></span></article>
+      </div>
+    </section>
+
+    <section class="section" id="monitoring" aria-labelledby="monitor-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 <span>/</span> ENVIRONMENT</div><h2 id="monitor-title">Scheduled sensor monitoring</h2></div>
+        <span class="live-indicator"><i></i> 30-MINUTE CYCLE</span>
+      </div>
+      <div class="sensor-grid">
+        <article class="sensor-card sensor-tds">
+          <div class="sensor-card-head"><div><span class="card-kicker">NUTRIENT SOLUTION</span><h3>TDS / conductivity</h3></div><span class="sensor-icon">⌁</span></div>
+          <div class="sensor-reading"><strong id="tds-value">--</strong><span id="tds-unit">--</span></div>
+          <p id="tds-caption">Waiting for a sensor reading</p>
+          <div class="sensor-foot"><span>LAST READING</span><strong id="tds-updated">--</strong></div>
+        </article>
+        <article class="sensor-card sensor-water">
+          <div class="sensor-card-head"><div><span class="card-kicker">RESERVOIR</span><h3>Water level</h3></div><span class="sensor-icon">◒</span></div>
+          <div class="sensor-reading"><strong id="water-value">--</strong><span id="water-unit">--</span></div>
+          <p id="water-caption">Waiting for a sensor reading</p>
+          <div class="level-track"><div class="level-fill" id="water-fill"></div></div>
+          <div class="sensor-foot"><span>LAST READING</span><strong id="water-updated">--</strong></div>
+        </article>
+      </div>
+      <p class="data-note"><span>ⓘ</span> Values are displayed with the units supplied by the ESP32. Calibration must be verified before using readings to make nutrient adjustments.</p>
+    </section>
+
+    <section class="section" id="analytics" aria-labelledby="analytics-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 <span>/</span> DATA INTELLIGENCE</div><h2 id="analytics-title">Analytics & history</h2></div>
+        <span class="section-note" id="history-status">CONNECTING TO DATABASE</span>
+      </div>
+      <div class="analytics-grid">
+        <article class="stat-card"><span class="card-kicker">TOTAL READINGS</span><strong id="history-count">0</strong><small>Saved sensor records</small></article>
+        <article class="stat-card"><span class="card-kicker">AVERAGE TDS</span><strong id="avg-tds">--</strong><small id="avg-tds-unit">Across saved readings</small></article>
+        <article class="stat-card"><span class="card-kicker">AVERAGE WATER LEVEL</span><strong id="avg-water">--</strong><small id="avg-water-unit">Across saved readings</small></article>
+      </div>
+      <div class="history-panel">
+        <div class="history-heading"><div><h3>Sensor history</h3><p>Latest saved readings from the Raspberry Pi database.</p></div><button class="outline-button" id="load-history" type="button"><span>↻</span> Refresh records</button></div>
+        <div class="table-wrap" id="history-table-container"><div class="empty-state">Loading saved sensor records…</div></div>
+        <div class="history-footer"><span id="history-caption">Showing the latest saved readings</span><span>LOCAL SQLITE DATABASE</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="advisor" aria-labelledby="advisor-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">04 <span>/</span> LOCAL INTELLIGENCE</div><h2 id="advisor-title">KADS AI advisor</h2></div>
+        <span class="advisor-mode"><i></i> OFFLINE ANALYSIS</span>
+      </div>
+      <div class="advisor-panel">
+        <div class="advisor-main">
+          <div class="advisor-head"><div class="advisor-badge">K<span>✳</span></div><div><span class="card-kicker">SENSOR-BASED ASSESSMENT</span><h3 id="ai-title">Waiting for sensor data</h3></div><span class="severity-pill info" id="ai-severity">INITIALISING</span></div>
+          <p class="advisor-analysis" id="ai-analysis">The advisor will assess fresh sensor readings, water-level conditions, data quality and recent TDS trends.</p>
+          <div class="advisor-checks" id="ai-checks"><div class="empty-state compact">No analysis has been generated yet.</div></div>
+        </div>
+        <aside class="recommendation-panel"><span class="card-kicker">SUGGESTED NEXT STEPS</span><div id="ai-recommendations"><p class="muted">Recommendations will appear when readings are available.</p></div><div class="advisor-disclaimer">The advisor uses transparent local rules and sensor trends. It is not a trained machine-learning model and cannot replace calibrated measurements or crop-specific growing guidance.</div></aside>
+      </div>
+    </section>
+
+    <section class="section" id="alerts" aria-labelledby="alerts-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">05 <span>/</span> SYSTEM EVENTS</div><h2 id="alerts-title">Alerts & activity</h2></div>
+        <span class="section-note" id="alerts-count">UP TO DATE</span>
+      </div>
+      <div class="alerts-panel" id="alert-list"><div class="empty-state">No alerts or events to display.</div></div>
+    </section>
+
+    <footer class="footer"><span class="footer-brand">KADS<span> AI</span></span><span>INTELLIGENT HYDROPONICS MONITORING</span><span>LOCAL INSTANCE · 2026</span></footer>
+  </main>
+</div>
+</body>
+</html>
