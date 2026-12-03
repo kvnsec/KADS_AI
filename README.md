@@ -19,6 +19,7 @@ The "advisor" follows rules written in Python. It isn't a trained AI model.
 *My hydroponics setup.*
 
 ![ESP32 on a breadboard with the LCD showing system uptime](images/esp32-lcd.png)
+
 *ESP32 and LCD during an earlier stage of the build.*
 
 ## Dashboard
