@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+ 
+# Secrets and local configuration
+.env
+*.pem
+*.key
+ 
+# Runtime database and logs
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.log
+ 
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+ 
+# Test / coverage
+.coverage
+.pytest_cache/
+htmlcov/
+ 
+# ESP32 Wi-Fi and MQTT credentials
+secrets.h
+.pio/
+*.elf
+*.bin
+*.map
+ 
